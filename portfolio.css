@@ -35,16 +35,46 @@ dialog.catalog article{padding-top:.5vh}
 .shelves [aria-pressed=true]:after{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--gold)}
 .shelves small,.filters small{font-size:.56em;font-weight:400;opacity:.83;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 .shelves button:hover,.shelves button[aria-pressed=true],.filters button:hover,.filters button[aria-pressed=true],.concepts [aria-pressed=true]{color:var(--gold)}
-.filters{margin:-5px 0 clamp(19px,3vh,42px);gap:2.45vw;color:#c9cbce;font-size:clamp(14px,1.04vw,19px)}
+.filters{margin:-5px 0 clamp(22px,3.2vh,44px);gap:10px 26px;flex-wrap:wrap;color:#c9cbce;font-size:clamp(14px,1vw,18px)}
 .filters small{font-size:11px;opacity:.72}
-.filmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vh,55px) 1.75vw}
-.filmGrid .art{aspect-ratio:2.1}
-.filmGrid .caption{font-size:clamp(13px,1.15vw,22px);padding-top:12px}
-.filmGrid .caption svg{width:17px}
-.filmGrid .caption span{font-size:.86em}
+/* Editorial film library */
+.filmLibrary{display:flex;flex-direction:column;gap:clamp(42px,6.2vh,78px);padding-bottom:36px}
+.heroReel{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;width:100%;aspect-ratio:2.85;min-height:220px;max-height:420px;overflow:hidden;padding:clamp(22px,2.8vw,46px);text-align:left;background:#0b1216;border:1px solid #ffffff1a;transition:border-color .4s var(--ease)}
+.heroReel:hover{border-color:var(--gold)}
+.heroReel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .85s var(--ease)}
+.heroReel:hover img{transform:scale(1.035)}
+.heroScrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(12deg,#060c10f2 0%,#060c1099 42%,#060c1022 78%),linear-gradient(180deg,transparent 55%,#05090ce0)}
+.heroInfo{display:flex;flex-direction:column;gap:6px;max-width:680px}
+.heroInfo small{color:var(--gold);letter-spacing:.22em;font-size:12px}
+.heroInfo strong{font-weight:500;font-size:clamp(26px,3.1vw,54px);line-height:1.08;letter-spacing:.03em;color:#f6f1e8}
+.heroInfo em{font-style:normal;color:#cfd4d4;font-size:clamp(13px,1vw,16px);letter-spacing:.06em}
+.heroPlay{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #f2d7b266;background:#070e13aa;color:#f6ebd6;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.08em;backdrop-filter:blur(6px)}
+.heroPlay svg{width:13px;height:13px}
+.filmChapter{display:flex;flex-direction:column;gap:clamp(18px,2.4vh,28px)}
+.chapterHead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #ffffff1c}
+.chapterHead>div{display:flex;align-items:baseline;gap:14px;min-width:0}
+.chapterNum{font-size:12px;letter-spacing:.16em;color:var(--gold);font-variant-numeric:tabular-nums}
+.chapterHead h3{margin:0;font-weight:500;font-size:clamp(19px,1.55vw,28px);letter-spacing:.1em;color:#f2ede4}
+.chapterEn{font-size:11px;letter-spacing:.22em;color:#8e989b;white-space:nowrap}
+.chapterMore{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;color:#b8c1c2;white-space:nowrap}
+.chapterMore svg{width:13px;height:13px}
+.chapterMore:hover{color:var(--gold)}
+.filmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.6vh,46px) 1.75vw}
+.filmGrid.cols2{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vh,48px) 2vw}
+.filmGrid .art{aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #ffffff12;transition:border-color .35s var(--ease)}
+.filmGrid .work:hover .art{border-color:#d8b78488}
+.filmGrid .art small{background:#060c10c9;backdrop-filter:blur(4px);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.filmGrid .ratioTag{position:absolute;top:10px;left:10px;font-style:normal;font-size:10px;letter-spacing:.1em;padding:3px 8px;color:#f4e6cf;background:#081016c4;border:1px solid #f4e6cf40;backdrop-filter:blur(4px)}
+.filmGrid .caption{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:clamp(13px,1.08vw,19px);padding-top:12px;text-align:left}
+.filmGrid .caption>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.filmGrid .caption b{font-weight:500;color:#efeae1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filmGrid .caption em{font-style:normal;font-size:.74em;color:#9aa3a6;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filmGrid .caption svg{width:15px;flex-shrink:0;margin-top:4px;opacity:.65;transition:opacity .25s,transform .25s}
+.filmGrid .work:hover .caption svg{opacity:1;color:var(--gold);transform:translate(2px,-2px)}
 .filmGrid .art img{transition:scale .68s var(--ease)}
 .filmGrid .work:hover .art img{scale:1.055;transform:none}
-.filmGrid .work[data-view=benz] img{object-position:50% 34%}
+.filmGrid .work[data-view=mindfuck] img{object-position:50% 34%}
+.filmGrid .work[data-view=dream27] img{object-position:50% 42%}
 .more{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
 .more .link{font-size:.94em}
 dialog.player .mix{display:none}
@@ -119,8 +149,11 @@ dialog[data-page=photoView] article{padding:0 0 18px}
  .shelves button{gap:4px;padding-bottom:9px;letter-spacing:0}.shelves small{font-size:10px;letter-spacing:0}
  .filters{display:flex;flex-wrap:wrap;margin:2px 0 18px;gap:0 16px;font-size:13px}
  .filters button{min-height:35px;letter-spacing:0}.filters small{font-size:10px}
- .filmGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.filmGrid .art{aspect-ratio:1.43}
- .filmGrid .caption{padding-top:8px}.filmGrid .caption b{font-size:14px}.filmGrid .caption svg{display:none}
+ .filmGrid,.filmGrid.cols2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.filmGrid .art{aspect-ratio:16/10}
+ .filmGrid .caption{padding-top:8px}.filmGrid .caption b{font-size:13px}.filmGrid .caption em{font-size:10px}.filmGrid .caption svg{display:none}
+ .heroReel{aspect-ratio:16/10;min-height:190px;padding:18px;align-items:flex-end}
+ .heroInfo strong{font-size:22px}.heroInfo em{font-size:12px}.heroPlay{padding:6px 11px;font-size:12px}
+ .chapterEn{display:none}.chapterHead h3{font-size:18px}.filmLibrary{gap:34px}
  .proofs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.proofs button{aspect-ratio:1}
  .photoStage{height:max(150px,calc(100svh - var(--bar) - 165px))}
  .gallery.lightbox figcaption{font-size:13px;min-height:86px;padding:12px 0;gap:5px}.gallery.lightbox figcaption div{gap:0}.gallery.lightbox figcaption button{width:40px}

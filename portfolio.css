@@ -51,7 +51,7 @@ dialog.catalog article{padding-top:.5vh}
 .heroPlay{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #f2d7b266;background:#070e13aa;color:#f6ebd6;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.08em;backdrop-filter:blur(6px)}
 .heroPlay svg{width:13px;height:13px}
 .filmChapter{display:flex;flex-direction:column;gap:clamp(18px,2.4vh,28px)}
-.chapterHead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #ffffff1c}
+.chapterHead{position:static;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #ffffff1c;pointer-events:auto}
 .chapterHead>div{display:flex;align-items:baseline;gap:14px;min-width:0}
 .chapterNum{font-size:12px;letter-spacing:.16em;color:var(--gold);font-variant-numeric:tabular-nums}
 .chapterHead h3{margin:0;font-weight:500;font-size:clamp(19px,1.55vw,28px);letter-spacing:.1em;color:#f2ede4}
